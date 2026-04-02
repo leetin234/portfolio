@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portfolio Gallery</title>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      body { overflow: hidden; background: #000; font-family: 'Georgia', serif; }
+      canvas { display: block; }
+
+      #loading-screen {
+        position: fixed;
+        inset: 0;
+        background: #0a0a0a;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        z-index: 100;
+        transition: opacity 1s ease;
+      }
+      #loading-screen.fade-out { opacity: 0; pointer-events: none; }
+      #loading-screen h1 {
+        color: #c8a96e;
+        font-size: 2.5rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        margin-bottom: 1rem;
+      }
+      #loading-screen p {
+        color: #888;
+        font-size: 0.9rem;
+        letter-spacing: 0.2em;
+        margin-bottom: 2rem;
+      }
+      #enter-btn {
+        background: transparent;
+        border: 1px solid #c8a96e;
+        color: #c8a96e;
+        padding: 0.8rem 2.5rem;
+        font-size: 0.9rem;
+        letter-spacing: 0.3em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition: all 0.3s;
+      }
+      #enter-btn:hover { background: #c8a96e; color: #0a0a0a; }
+
+      #controls-hint {
+        position: fixed;
+        bottom: 2rem;
+        left: 50%;
+        transform: translateX(-50%);
+        color: #888;
+        font-size: 0.75rem;
+        letter-spacing: 0.2em;
+        text-align: center;
+        pointer-events: none;
+        opacity: 0;
+        transition: opacity 1s ease;
+      }
+      #controls-hint.visible { opacity: 1; }
+
+      #project-overlay {
+        position: fixed;
+        inset: 0;
+        background: rgba(0,0,0,0.92);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        z-index: 50;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.5s ease;
+      }
+      #project-overlay.active { opacity: 1; pointer-events: all; }
+      #project-content {
+        max-width: 800px;
+        width: 90%;
+        color: #f0e6d3;
+        transform: translateY(30px);
+        transition: transform 0.5s ease;
+      }
+      #project-overlay.active #project-content { transform: translateY(0); }
+      #project-content h2 {
+        font-size: 2.5rem;
+        color: #c8a96e;
+        margin-bottom: 0.5rem;
+        letter-spacing: 0.1em;
+      }
+      #project-content .project-meta {
+        color: #888;
+        font-size: 0.85rem;
+        letter-spacing: 0.15em;
+        margin-bottom: 1.5rem;
+        text-transform: uppercase;
+      }
+      #project-content p {
+        line-height: 1.8;
+        font-size: 1.05rem;
+        color: #d4c4b0;
+        margin-bottom: 1rem;
+      }
+      #project-content .tech-tags {
+        display: flex;
+        gap: 0.5rem;
+        flex-wrap: wrap;
+        margin-top: 1.5rem;
+      }
+      #project-content .tech-tag {
+        border: 1px solid #c8a96e44;
+        color: #c8a96e;
+        padding: 0.3rem 0.8rem;
+        font-size: 0.75rem;
+        letter-spacing: 0.1em;
+      }
+      #close-overlay {
+        position: absolute;
+        top: 2rem;
+        right: 2rem;
+        background: none;
+        border: none;
+        color: #888;
+        font-size: 1.5rem;
+        cursor: pointer;
+        transition: color 0.2s;
+      }
+      #close-overlay:hover { color: #f0e6d3; }
+    </style>
+    <script type="module" crossorigin src="/portfolio/assets/index-bMxk2IYG.js"></script>
+  </head>
+  <body>
+    <div id="loading-screen">
+      <h1>Gallery</h1>
+      <p>Interactive Portfolio Experience</p>
+      <button id="enter-btn">Enter</button>
+    </div>
+
+    <div id="controls-hint">
+      ↑ ↓ ← → 키보드로 이동 &nbsp;|&nbsp; 패널 클릭으로 프로젝트 확인
+    </div>
+
+    <div id="project-overlay">
+      <button id="close-overlay">✕</button>
+      <div id="project-content">
+        <h2 id="proj-title"></h2>
+        <div class="project-meta" id="proj-meta"></div>
+        <p id="proj-desc"></p>
+        <div class="tech-tags" id="proj-tags"></div>
+      </div>
+    </div>
+
+  </body>
+</html>
