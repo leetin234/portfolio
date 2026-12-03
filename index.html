@@ -86,7 +86,7 @@ h1,h2,h3{text-wrap:balance;letter-spacing:-.025em}
 .phones img{display:block;width:100%;max-width:260px;height:auto;aspect-ratio:600/1304;object-fit:cover;border-radius:clamp(18px,2.4vw,30px);box-shadow:0 0 0 6px oklch(18% .01 260),0 18px 40px -16px oklch(15% .03 260 / .45)}
 .phones figcaption{font-size:14px;color:var(--ink-2);text-align:center}
 #muse{--tint:oklch(93% .018 60)}
-#yeoul{--tint:oklch(94% .03 150)}
+#yeoul{--tint:oklch(94% .03 150)} #sda{--tint:oklch(92% .02 255)}
 .shots2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(10px,1.6vw,18px)}
 
 .cap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:14px;color:var(--mute)}
@@ -357,31 +357,65 @@ footer a:hover{color:var(--accent)}
 <section class="wrap act" id="yeoul">
   <div class="act-head">
     <h2>여울<small>계곡에서 재료를 모아 캠프를 짓는 3D 게임</small></h2>
-    <p><b>개인 프로젝트, 개발 중</b>브라우저 WebGL 버전과 Godot 4 버전</p>
+    <p><b>개인 프로젝트, 개발 중</b>Godot 4 버전과 브라우저 WebGL 버전</p>
   </div>
   <div class="run">
     <figure>
-      <div class="screen"><img src="media/yeoul.jpg" alt="여울 게임 화면. 개와 함께 산 능선에 선 캐릭터, 아래로 호수와 설산" loading="lazy" width="1280" height="720"></div>
-      <figcaption class="cap"><span>게임 실제 화면</span></figcaption>
+      <div class="screen"><video src="media/yeoul.mp4" poster="media/yeoul-poster.jpg" muted loop playsinline preload="metadata" aria-label="여울 시연 영상"></video></div>
+      <figcaption class="cap"><span>게임 실제 화면 녹화, 47초</span></figcaption>
     </figure>
     <div>
-      <p class="scenes-title">게임에서 하는 일</p>
+      <p class="scenes-title">영상 속 장면</p>
       <ol class="scenes">
-        <li><div class="row"><span class="tm">1</span><span class="say"><b>재료 모으기</b><span>개울가 돌, 마른 가지, 방수천을 찾음</span></span></div></li>
-        <li><div class="row"><span class="tm">2</span><span class="say"><b>캠프 짓기</b><span>화덕, 판자, 쉘터를 원하는 자리에 배치</span></span></div></li>
-        <li><div class="row"><span class="tm">3</span><span class="say"><b>낚시와 요리</b><span>송어를 잡아 굽거나 찌개를 끓임</span></span></div></li>
-        <li><div class="row"><span class="tm">4</span><span class="say"><b>날씨가 바뀜</b><span>맑음, 비, 눈이 지나가고 눈이 쌓임</span></span></div></li>
+        <li><button data-t="0"><span class="tm">0:00</span><span class="say"><b>계곡 호수</b><span>숲과 물길을 따라가는 출사 캠핑</span></span><i class="bar"></i></button></li>
+        <li><button data-t="6"><span class="tm">0:06</span><span class="say"><b>카약으로 호수 건너기</b><span>노를 저어 물 위를 이동</span></span><i class="bar"></i></button></li>
+        <li><button data-t="12"><span class="tm">0:12</span><span class="say"><b>폭포 아래 소</b><span>지형과 물, 바위를 직접 배치한 계곡</span></span><i class="bar"></i></button></li>
+        <li><button data-t="24"><span class="tm">0:24</span><span class="say"><b>산들마을</b><span>언덕 아래 마을과 단풍나무 길</span></span><i class="bar"></i></button></li>
+        <li><button data-t="41"><span class="tm">0:41</span><span class="say"><b>모닥불 곁에서</b><span>직접 지은 캠프에서 불을 피움</span></span><i class="bar"></i></button></li>
       </ol>
     </div>
   </div>
-  <div class="stack"><span>JavaScript</span><span>WebGL</span><span>Godot 4</span></div>
+  <div class="notes">
+    <div><h3>만든 것</h3><p>칼 한 자루로 계곡에 들어가 돌과 나무, 방수천을 모아 화덕과 쉘터를 짓는 캠핑 게임입니다. 송어를 잡아 굽거나 찌개를 끓일 수 있습니다.</p></div>
+    <div><h3>세계</h3><p>호수, 폭포, 마을, 설산이 이어지는 계곡을 만들고, 맑음과 비, 눈이 바뀌며 눈이 쌓이게 했습니다.</p></div>
+    <div><h3>방식</h3><p>브라우저 버전으로 놀이 흐름을 먼저 검증한 뒤 Godot 4로 옮겨 재질, 점프, 충돌, 캐릭터를 다듬었습니다.</p></div>
+  </div>
+  <div class="stack"><span>Godot 4</span><span>GDScript</span><span>JavaScript</span><span>WebGL</span></div>
+</section>
+
+<section class="wrap act" id="sda">
+  <div class="act-head">
+    <h2>Seven Days Away<small>영어로 여행하는 뉴욕, 7일짜리 3D 게임</small></h2>
+    <p><b>3인 팀, 저장소 관리와 퀘스트·스토리 담당</b>개발 중인 플레이 가능한 프로토타입</p>
+  </div>
+  <div class="run">
+    <figure>
+      <div class="screen"><video src="media/sda.mp4" poster="media/sda.jpg" muted loop playsinline preload="metadata" aria-label="Seven Days Away 시연 영상"></video></div>
+      <figcaption class="cap"><span>게임 실제 화면 녹화, 60초. 텍스트 입력과 준비된 연습 대화로 녹화</span><a href="https://github.com/leetin234/seven-days-away">코드 보기</a></figcaption>
+    </figure>
+    <div>
+      <p class="scenes-title">영상 속 장면</p>
+      <ol class="scenes">
+        <li><button data-t="9"><span class="tm">0:09</span><span class="say"><b>타임스스퀘어와 휴대폰 지도</b><span>실제 지도 데이터로 만든 미드타운을 걸음</span></span><i class="bar"></i></button></li>
+        <li><button data-t="19"><span class="tm">0:19</span><span class="say"><b>JFK 입국심사</b><span>심사관의 질문에 영어로 답함</span></span><i class="bar"></i></button></li>
+        <li><button data-t="31"><span class="tm">0:31</span><span class="say"><b>수하물 찾기</b><span>컨베이어에서 내 가방을 찾음</span></span><i class="bar"></i></button></li>
+        <li><button data-t="38"><span class="tm">0:38</span><span class="say"><b>지하철 타기</b><span>승강장, 열차 안내, 하차 역 확인</span></span><i class="bar"></i></button></li>
+        <li><button data-t="48"><span class="tm">0:48</span><span class="say"><b>밤의 뉴욕</b><span>하루가 끝나고 바뀌는 도시 조명</span></span><i class="bar"></i></button></li>
+      </ol>
+    </div>
+  </div>
+  <div class="notes">
+    <div><h3>만든 것</h3><p>뉴욕에 도착해 7일을 보내며 장소마다 만나는 사람과 영어로 대화하는 게임입니다. 입국심사, 호텔 체크인, 주문처럼 여행에서 실제로 쓰는 말을 연습합니다.</p></div>
+    <div><h3>맡은 일</h3><p>퀘스트와 스토리를 짜고, 저장소 관리자로서 담당 파일, 공용 파일 수정 절차, 대화 지점 좌표 고정 같은 팀 규칙을 문서로 정했습니다.</p></div>
+    <div><h3>기술</h3><p>OpenStreetMap 데이터로 거리를 만들고, 음성 인식과 대화, 음성 합성을 모두 기기 안에서 돌리는 구조로 설계했습니다.</p></div>
+  </div>
+  <div class="stack"><span>TypeScript</span><span>Three.js</span><span>Rapier</span><span>OpenStreetMap</span><span>whisper.cpp</span><span>llama.cpp</span><span>Kokoro</span></div>
 </section>
 
 <section class="wrap more" id="more">
   <h2>그 밖의 작업</h2>
   <ul class="list">
     <li><a href="https://butwintrip.netlify.app"><b>BUTWIN TRIP</b><span>관광 데이터 안에서만 답하는 AI 챗봇 여행 웹</span><em>Vue 3, SSAFY 팀</em></a></li>
-    <li><a href="https://github.com/leetin234/seven-days-away"><b>Seven Days Away</b><span>맨해튼 3D 거리에서 AI와 영어로 대화하는 게임</span><em>Three.js, 3인 팀</em></a></li>
     <li><div><b>우리 WON, Only ONE</b><span>계좌 1개와 카드 1장으로 금융생활을 묶고 AI가 한 달 단위로 혜택을 고르는 서비스 제안</span><em>우리은행 × SSAFY 공모전, 팀 onlyONE</em></div></li>
     <li><a href="https://github.com/leetin234/eatji"><b>eat지</b><span>예산 안에서 두 끼를 짜고 남은 재료를 다음 끼니에 쓰는 장보기 도우미</span><em>Next.js, 개발 중</em></a></li>
   </ul>
