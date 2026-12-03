@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이태인 포트폴리오</title>
-<meta name="description" content="이태인이 만든 차량용 앱과 AI 서비스. 시연 영상과 함께 정리했습니다.">
+<meta name="description" content="이태인이 만든 차량용 앱, AI 서비스, iOS 앱, 3D 게임. 시연 영상과 함께 정리했습니다.">
 <meta property="og:title" content="이태인 포트폴리오">
-<meta property="og:description" content="차량용 앱과 AI 서비스를 만들어 실제로 돌려 봤습니다">
+<meta property="og:description" content="직접 기획하고 만든 앱과 게임, 시연 영상과 함께">
 <meta property="og:image" content="https://leetin234.github.io/portfolio/media/slot.jpg">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
@@ -135,9 +135,7 @@ h1,h2,h3{text-wrap:balance;letter-spacing:-.025em}
 .list em{font-style:normal;font-size:14px;color:var(--mute);text-align:right}
 .list li > a:hover b{color:var(--accent)}
 
-.about{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,5vw,80px);align-items:start;padding-top:clamp(120px,12vw,160px);padding-bottom:120px}
-.about .photo{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:16px;background:var(--ink)}
-.about .body{display:grid;grid-template-columns:minmax(0,1fr);gap:48px}
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);align-items:start;padding-top:clamp(120px,12vw,160px);padding-bottom:120px}
 .about .lead{margin-top:20px;color:var(--ink-2);max-width:30em}
 .facts{margin-top:28px;display:grid;gap:10px;font-size:15px;color:var(--ink-2)}
 .facts b{display:block;color:var(--mute);font-weight:600;font-size:14px;margin-bottom:2px}
@@ -156,9 +154,7 @@ footer a:hover{color:var(--accent)}
 @media (max-width:900px){
   body{font-size:16px}
   .top nav a:not(.keep){display:none}
-  .hero,.act-head,.run,.about,.about .body{grid-template-columns:minmax(0,1fr)}
-  .about .photo{max-width:320px}
-  .hero{padding-top:32px;gap:48px}
+  .hero,.act-head,.run,.about,    .hero{padding-top:32px;gap:48px}
   .hero p{font-size:17px}
   .hero h1 br{display:none}
   .index a{grid-template-columns:88px minmax(0,1fr)}
@@ -189,8 +185,8 @@ footer a:hover{color:var(--accent)}
 <main>
 <section class="wrap hero">
   <div>
-    <h1>실제로 돌아가는 서비스를 끝까지 만듭니다</h1>
-    <p>삼성청년SW·AI아카데미 16기 이태인입니다. 차량용 앱 공모전과 AI 해커톤에 낸 작업을 시연 영상과 함께 정리했습니다.</p>
+    <h1>직접 기획하고 만든 앱과 게임</h1>
+    <p>개발자 이태인입니다. 공모전과 해커톤, 개인 프로젝트로 만든 차량용 앱, AI 서비스, iOS 앱, 3D 게임을 시연 영상과 함께 정리했습니다.</p>
     <div class="acts">
       <a class="btn primary" href="#slot">프로젝트 보기</a>
       <a class="btn ghost" href="mailto:leetin234@gmail.com">메일 보내기</a>
@@ -439,11 +435,9 @@ footer a:hover{color:var(--accent)}
 </section>
 
 <section class="wrap about" id="about">
-  <img class="photo" src="media/me.jpg" alt="이태인 사진" width="800" height="1000">
-  <div class="body">
   <div>
     <h2>소개</h2>
-    <p class="lead">작곡을 전공하고 3년 가까이 공연 기획과 운영을 하다가 개발로 넘어왔습니다. 지금은 삼성청년SW·AI아카데미에서 웹과 AI를 배우며, 공모전과 해커톤에 실제로 동작하는 결과물을 내고 있습니다.</p>
+    <p class="lead">작곡을 전공하고 3년 가까이 공연 기획과 운영을 하다가 개발로 넘어왔습니다. 지금은 웹과 AI를 배우며 공모전과 해커톤, 개인 프로젝트로 앱과 게임을 만들고 있습니다.</p>
     <div class="facts">
       <p><b>기술</b>Python, Kotlin, Swift, TypeScript, FastAPI, Vue, Jetpack Compose, SwiftUI, Electron</p>
       <p><b>자격</b>SQLD, ADsP, 컴퓨터활용능력 2급, GA4, 문화예술교육사 2급, OPIc IH</p>
@@ -454,7 +448,6 @@ footer a:hover{color:var(--accent)}
     <li><span class="when">2024.06 ~ 2025.12</span><div><b>나무예술기획</b><span>공연 기획과 운영, 기업과 공공기관 대상 제안 영업</span></div></li>
     <li><span class="when">2023.02 ~ 2023.12</span><div><b>세종시문화관광재단</b><span>문화 프로그램 기획과 운영</span></div></li>
   </ol>
-  </div>
 </section>
 </main>
 
