@@ -120,11 +120,13 @@ h1,h2,h3{text-wrap:balance;letter-spacing:-.025em}
 .list em{font-style:normal;font-size:14px;color:var(--mute);text-align:right}
 .list li > a:hover b{color:var(--accent)}
 
-.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);padding-top:clamp(120px,12vw,160px);padding-bottom:120px}
+.about{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(32px,5vw,80px);align-items:start;padding-top:clamp(120px,12vw,160px);padding-bottom:120px}
+.about .photo{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:16px;background:var(--ink)}
+.about .body{display:grid;grid-template-columns:minmax(0,1fr);gap:48px}
 .about .lead{margin-top:20px;color:var(--ink-2);max-width:30em}
 .facts{margin-top:28px;display:grid;gap:10px;font-size:15px;color:var(--ink-2)}
 .facts b{display:block;color:var(--mute);font-weight:600;font-size:14px;margin-bottom:2px}
-.history{list-style:none;border-top:1px solid var(--line)}
+.history{list-style:none;border-top:1px solid var(--line);margin-top:8px}
 .history li{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
 .history .when{font-size:15px;color:var(--mute);font-variant-numeric:tabular-nums}
 .history b{font-weight:600;font-size:17px}
@@ -139,7 +141,8 @@ footer a:hover{color:var(--accent)}
 @media (max-width:900px){
   body{font-size:16px}
   .top nav a:not(.keep){display:none}
-  .hero,.act-head,.run,.about{grid-template-columns:minmax(0,1fr)}
+  .hero,.act-head,.run,.about,.about .body{grid-template-columns:minmax(0,1fr)}
+  .about .photo{max-width:320px}
   .hero{padding-top:32px;gap:48px}
   .hero p{font-size:17px}
   .hero h1 br{display:none}
@@ -332,6 +335,8 @@ footer a:hover{color:var(--accent)}
 </section>
 
 <section class="wrap about" id="about">
+  <img class="photo" src="media/me.jpg" alt="이태인 사진" width="800" height="1000">
+  <div class="body">
   <div>
     <h2>소개</h2>
     <p class="lead">작곡을 전공하고 3년 가까이 공연 기획과 운영을 하다가 개발로 넘어왔습니다. 지금은 삼성청년SW·AI아카데미에서 웹과 AI를 배우며, 공모전과 해커톤에 실제로 동작하는 결과물을 내고 있습니다.</p>
@@ -345,6 +350,7 @@ footer a:hover{color:var(--accent)}
     <li><span class="when">2024.06 ~ 2025.12</span><div><b>나무예술기획</b><span>공연 기획과 운영, 기업과 공공기관 대상 제안 영업</span></div></li>
     <li><span class="when">2023.02 ~ 2023.12</span><div><b>세종시문화관광재단</b><span>문화 프로그램 기획과 운영</span></div></li>
   </ol>
+  </div>
 </section>
 </main>
 
