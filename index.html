@@ -89,6 +89,12 @@ h1,h2,h3{text-wrap:balance;letter-spacing:-.025em}
 #yeoul{--tint:oklch(94% .03 150)} #sda{--tint:oklch(92% .02 255)}
 .shots2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(10px,1.6vw,18px)}
 
+.run.tall{grid-template-columns:minmax(0,5fr) minmax(0,7fr)}
+.run.tall .screen{position:relative;max-width:420px}
+.run.tall .screen video{aspect-ratio:9/16}
+.sound{position:absolute;right:clamp(18px,2.4vw,28px);bottom:clamp(18px,2.4vw,28px);height:36px;padding:0 14px;border:0;border-radius:999px;font:600 14px var(--sans);color:#fff;background:oklch(20% .01 260 / .72);backdrop-filter:blur(8px);cursor:pointer}
+.sound:hover{background:oklch(20% .01 260 / .88)}
+
 .cap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:14px;color:var(--mute)}
 .cap a{color:var(--accent);font-weight:600;text-decoration:none}
 .cap a:hover{text-decoration:underline;text-underline-offset:3px}
@@ -163,7 +169,7 @@ footer a:hover{color:var(--accent)}
   .list em{text-align:left}
   .history li{grid-template-columns:minmax(0,1fr);gap:2px}
   .stack a{margin-left:0;width:100%;margin-top:4px}
-  .phones{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .run.tall .screen{max-width:360px;margin-inline:auto}
   .shots2{grid-template-columns:minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){
@@ -339,13 +345,24 @@ footer a:hover{color:var(--accent)}
     <h2>muse<small>앨범을 서재에 꽂아 두고, 꺼내 듣는 음악 앱</small></h2>
     <p><b>개인 프로젝트, iOS 앱스토어 출시 준비 중</b>SwiftUI 네이티브 앱</p>
   </div>
-  <div class="phones">
-    <figure><img src="media/muse-home.jpg" alt="muse 홈 화면. 칸별 필터와 오늘의 한 장 앨범 카드" loading="lazy" width="600" height="1304"><figcaption>홈, 오늘의 한 장</figcaption></figure>
-    <figure><img src="media/muse-shelf.jpg" alt="muse 서재 화면. 칸마다 대표 앨범 한 장은 앞면, 나머지는 책등으로 꽂혀 있다" loading="lazy" width="600" height="1304"><figcaption>서재, 칸마다 앞면과 책등</figcaption></figure>
-    <figure><img src="media/muse-playing.jpg" alt="muse 재생 화면. 재킷에서 빠져나온 레코드판과 톤암, 파형 진행 바" loading="lazy" width="600" height="1304"><figcaption>재생, 재킷에서 나온 판</figcaption></figure>
-    <figure><img src="media/muse-room.jpg" alt="muse 3D 레코드 방. 호두나무 선반에 판이 가득하고 천장에 샹들리에가 있다" loading="lazy" width="600" height="1304"><figcaption>3D 레코드 방</figcaption></figure>
+  <div class="run tall">
+    <figure>
+      <div class="screen"><video src="media/muse.mp4" poster="media/muse.jpg" muted loop playsinline preload="metadata" aria-label="muse 아이폰 실기기 시연 영상"></video>
+        <button class="sound" type="button" aria-pressed="false">소리 켜기</button></div>
+      <figcaption class="cap"><span>아이폰 실기기 녹화, 1분 54초</span><a href="https://github.com/leetin234/muse">코드 보기</a></figcaption>
+    </figure>
+    <div>
+      <p class="scenes-title">영상 속 장면</p>
+      <ol class="scenes">
+        <li><button data-t="6"><span class="tm">0:06</span><span class="say"><b>내가 모은 앨범으로 채운 서재</b><span>칸마다 앞면 한 장과 책등</span></span><i class="bar"></i></button></li>
+        <li><button data-t="12"><span class="tm">0:12</span><span class="say"><b>원형 랙에서 오늘의 한 장 고르기</b><span>랙을 돌려 Select 하면 재생목록에 담김</span></span><i class="bar"></i></button></li>
+        <li><button data-t="28"><span class="tm">0:28</span><span class="say"><b>재킷에서 빠져나온 판</b><span>파형 진행 바와 판 돌려 감기</span></span><i class="bar"></i></button></li>
+        <li><button data-t="38"><span class="tm">0:38</span><span class="say"><b>LP 사운드 켜고 끄기</b><span>Clean, Natural, Vintage 프리셋을 소리로 비교</span></span><i class="bar"></i></button></li>
+        <li><button data-t="88"><span class="tm">1:28</span><span class="say"><b>나만의 레코드 룸</b><span>3D 서재에서 판을 한 장씩 꺼내 봄</span></span><i class="bar"></i></button></li>
+        <li><button data-t="106"><span class="tm">1:46</span><span class="say"><b>턴테이블 위로</b><span>꺼낸 판을 턴테이블에 올려 재생</span></span><i class="bar"></i></button></li>
+      </ol>
+    </div>
   </div>
-  <p class="cap"><span>iOS 시뮬레이터에서 직접 실행해 찍은 화면, 앨범은 예시 데이터</span><a href="https://github.com/leetin234/muse">코드 보기</a></p>
   <div class="notes">
     <div><h3>문제</h3><p>스트리밍 앱에서는 추천 목록에 휩쓸려 앨범을 한 번 듣고 잊기 쉽습니다. 내가 고른 앨범을 아끼며 다시 꺼내 듣는 경험을 만들고 싶었습니다.</p></div>
     <div><h3>만든 것</h3><p>내려받은 음악 파일과 Apple Music 보관함 앨범을 서재 칸에 꽂고, 원형 랙을 돌려 골라 듣습니다. 파일 곡에는 레코드 질감을 내는 음향 효과를 직접 걸었습니다.</p></div>
@@ -480,6 +497,16 @@ document.querySelectorAll('.run').forEach(run => {
     if (v.paused) v.play().catch(() => {});
   }));
   mark();
+});
+
+document.querySelectorAll('.sound').forEach(btn => {
+  const v = btn.closest('.screen').querySelector('video');
+  btn.addEventListener('click', () => {
+    v.muted = !v.muted;
+    if (!v.muted && v.paused) v.play().catch(() => {});
+    btn.setAttribute('aria-pressed', String(!v.muted));
+    btn.textContent = v.muted ? '소리 켜기' : '소리 끄기';
+  });
 });
 const vids = document.querySelectorAll('video');
 if (still) {
