@@ -6,7 +6,7 @@ https://leetin234.github.io/portfolio/
 
 | 프로젝트 | 내용 |
 |---|---|
-| [SLOT CHAIN](https://github.com/leetin234/slot-chain) | 늦을 것 같으면 예약끼리 시간을 바꾸는 차량용 앱 |
+| [SLOT CHAIN](https://github.com/leetin234/slot-chain) | 도착 시각으로 식당 예약표를 최적화하는 차량용 앱 |
 | [STADIUM LIVE](https://github.com/leetin234/stadium-live) | 야구 중계에 맞춰 차 안 조명과 바람을 움직이는 앱 |
 | [RouteMaker](https://jobparser-production.up.railway.app) | 공고 마감에서 거꾸로 시험 일정을 짜는 AI 서비스 |
 | [Trend AI](https://github.com/leetin234/trend-ai) | 여러 AI 코딩 도구를 한 화면에서 지휘하는 데스크톱 앱 |
