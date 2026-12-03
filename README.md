@@ -12,7 +12,7 @@ https://leetin234.github.io/portfolio/
 | [Trend AI](https://github.com/leetin234/trend-ai) | 인기 AI 스킬을 찾고 작업 흐름을 저장해 반복하는 AI 작업실 |
 | [muse](https://github.com/leetin234/muse) | 앨범을 서재에 꽂아 두고 꺼내 듣는 iOS 음악 앱 |
 | [Seven Days Away](https://github.com/leetin234/seven-days-away) | 뉴욕 3D 거리에서 영어로 대화하는 여행 게임 |
-| 여울 | 계곡에서 재료를 모아 캠프를 짓는 3D 캠핑 게임 |
+| 여울 | 광활한 자연 속에서 캠프를 짓고 사진을 찍는 3D 캠핑, 출사 게임 |
 
 ## 구성
 
