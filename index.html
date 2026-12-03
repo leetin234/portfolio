@@ -77,9 +77,18 @@ h1,h2,h3{text-wrap:balance;letter-spacing:-.025em}
 
 .run{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);margin-top:40px;align-items:start}
 .screen{padding:clamp(10px,1.6vw,18px);border-radius:16px;background:var(--tint)}
-.screen video,.screen img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:var(--ink);box-shadow:0 1px 2px oklch(20% .02 260 / .08),0 12px 32px -12px oklch(20% .04 260 / .28)}
-.screen img{object-fit:contain;background:#fff}
-#slot{--tint:var(--tint-slot)} #stadium{--tint:var(--tint-stadium)} #route{--tint:var(--tint-route)} #trend{--tint:var(--tint-trend)}
+.screen video,.screen img{display:block;width:100%;height:auto;aspect-ratio:var(--ratio,16/9);object-fit:cover;border-radius:8px;background:var(--ink);box-shadow:0 1px 2px oklch(20% .02 260 / .08),0 12px 32px -12px oklch(20% .04 260 / .28)}
+.screen img{object-fit:cover;background:var(--ink)}
+#slot{--tint:var(--tint-slot)} #stadium{--tint:var(--tint-stadium)} #route{--tint:var(--tint-route)} #trend{--tint:var(--tint-trend);--ratio:16/10}
+/* 휴대폰 화면 모음 */
+.phones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin-top:40px;padding:clamp(16px,3vw,40px);border-radius:20px;background:var(--tint)}
+.phones figure{display:grid;gap:12px;justify-items:center}
+.phones img{display:block;width:100%;max-width:260px;height:auto;aspect-ratio:600/1304;object-fit:cover;border-radius:clamp(18px,2.4vw,30px);box-shadow:0 0 0 6px oklch(18% .01 260),0 18px 40px -16px oklch(15% .03 260 / .45)}
+.phones figcaption{font-size:14px;color:var(--ink-2);text-align:center}
+#muse{--tint:oklch(93% .018 60)}
+#yeoul{--tint:oklch(94% .03 150)}
+.shots2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(10px,1.6vw,18px)}
+
 .cap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:14px;color:var(--mute)}
 .cap a{color:var(--accent);font-weight:600;text-decoration:none}
 .cap a:hover{text-decoration:underline;text-underline-offset:3px}
@@ -154,6 +163,8 @@ footer a:hover{color:var(--accent)}
   .list em{text-align:left}
   .history li{grid-template-columns:minmax(0,1fr);gap:2px}
   .stack a{margin-left:0;width:100%;margin-top:4px}
+  .phones{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .shots2{grid-template-columns:minmax(0,1fr)}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
@@ -172,7 +183,7 @@ footer a:hover{color:var(--accent)}
 <main>
 <section class="wrap hero">
   <div>
-    <h1>실제로 돌아가는 서비스를 <br>끝까지 만듭니다</h1>
+    <h1>실제로 돌아가는 서비스를 끝까지 만듭니다</h1>
     <p>삼성청년SW·AI아카데미 16기 이태인입니다. 차량용 앱 공모전과 AI 해커톤에 낸 작업을 시연 영상과 함께 정리했습니다.</p>
     <div class="acts">
       <a class="btn primary" href="#slot">프로젝트 보기</a>
@@ -183,7 +194,8 @@ footer a:hover{color:var(--accent)}
     <li><a href="#slot"><img src="media/slot.jpg" alt=""><span class="t">SLOT CHAIN<span>늦을 것 같으면 예약끼리 시간을 바꾸는 차량 앱</span></span><span class="d num">2026.11</span></a></li>
     <li><a href="#stadium"><img src="media/stadium.jpg" alt=""><span class="t">STADIUM LIVE<span>야구 중계에 맞춰 차 안 조명과 바람을 움직이는 앱</span></span><span class="d num">2026.11</span></a></li>
     <li><a href="#route"><img src="media/route.jpg" alt=""><span class="t">RouteMaker<span>공고 마감에서 거꾸로 시험 일정을 짜는 AI 서비스</span></span><span class="d num">2026.11</span></a></li>
-    <li><a href="#trend"><img src="media/trend.jpg" alt=""><span class="t">Trend AI<span>여러 AI 코딩 도구를 한 작업판에서 다루는 앱</span></span><span class="d num">2026.12</span></a></li>
+    <li><a href="#trend"><img src="media/trend-ide.jpg" alt=""><span class="t">Trend AI<span>여러 AI 코딩 도구를 한 화면에서 지휘하는 데스크톱 앱</span></span><span class="d num">2026.12</span></a></li>
+    <li><a href="#muse"><img src="media/muse-shelf.jpg" alt="" style="object-position:top"><span class="t">muse<span>앨범을 서재에 꽂아 두고 꺼내 듣는 iOS 음악 앱</span></span><span class="d num">개발 중</span></a></li>
   </ol>
 </section>
 
@@ -290,21 +302,21 @@ footer a:hover{color:var(--accent)}
 
 <section class="wrap act" id="trend">
   <div class="act-head">
-    <h2>Trend AI<small>여러 AI 코딩 도구를 한 작업판에서 다룹니다</small></h2>
-    <p><b>개인 프로젝트</b>Windows와 macOS 데스크톱 앱</p>
+    <h2>Trend AI<small>여러 AI 코딩 도구를 한 화면에서 지휘합니다</small></h2>
+    <p><b>개인 프로젝트</b>Windows와 macOS 데스크톱 앱, Claude와 GPT를 번갈아 쓰며 개발</p>
   </div>
   <div class="run">
     <figure>
-      <div class="screen"><img src="media/trend.jpg" alt="Trend AI 작업 흐름 화면. 기획, 이미지 준비, 영상 생성, 편집 단계마다 담당 AI가 나뉘어 있다" loading="lazy"></div>
-      <figcaption class="cap"><span>앱의 작업 흐름 화면</span><a href="https://github.com/leetin234/trend-ai">코드 보기</a></figcaption>
+      <div class="screen"><img src="media/trend-ide.jpg" alt="Trend AI 데스크톱 앱 화면. 위에는 AI별 작업 보드, 아래에는 Claude Code와 Codex 터미널이 좌우로 나뉘어 동시에 실행 중이다" loading="lazy" width="1600" height="1000"></div>
+      <figcaption class="cap"><span>데스크톱 앱 화면, 터미널 내용은 예시</span><a href="https://github.com/leetin234/trend-ai">코드 보기</a></figcaption>
     </figure>
     <div>
-      <p class="scenes-title">작업 흐름</p>
+      <p class="scenes-title">앱에서 하는 일</p>
       <ol class="scenes">
-        <li><div class="row"><span class="tm">1</span><span class="say"><b>기획</b><span>담당 AI에게 목표와 지시를 붙임</span></span></div></li>
-        <li><div class="row"><span class="tm">2</span><span class="say"><b>이미지 준비</b><span>앞 단계 결과가 자동으로 넘어옴</span></span></div></li>
-        <li><div class="row"><span class="tm">3</span><span class="say"><b>영상 생성</b><span>다른 AI가 이어 받아 작업</span></span></div></li>
-        <li><div class="row"><span class="tm">4</span><span class="say"><b>편집</b><span>같은 파일을 동시에 고치지 않게 나눔</span></span></div></li>
+        <li><div class="row"><span class="tm">1</span><span class="say"><b>작업을 단계로 나눔</b><span>그래프나 AI별 보드에서 단계와 담당 AI를 정함</span></span></div></li>
+        <li><div class="row"><span class="tm">2</span><span class="say"><b>공식 CLI를 나란히 실행</b><span>Claude Code, Codex, Antigravity 터미널을 최대 8개</span></span></div></li>
+        <li><div class="row"><span class="tm">3</span><span class="say"><b>결과를 다음 단계로 넘김</b><span>한 단계가 끝나면 다음 AI의 입력으로 전달</span></span></div></li>
+        <li><div class="row"><span class="tm">4</span><span class="say"><b>작업 경로를 나눔</b><span>같은 파일을 동시에 고치지 않게 Git worktree로 분리</span></span></div></li>
       </ol>
     </div>
   </div>
@@ -322,13 +334,54 @@ footer a:hover{color:var(--accent)}
   <div class="stack"><span>Electron</span><span>node-pty</span><span>xterm.js</span></div>
 </section>
 
+<section class="wrap act" id="muse">
+  <div class="act-head">
+    <h2>muse<small>앨범을 서재에 꽂아 두고, 꺼내 듣는 음악 앱</small></h2>
+    <p><b>개인 프로젝트, iOS 앱스토어 출시 준비 중</b>SwiftUI 네이티브 앱</p>
+  </div>
+  <div class="phones">
+    <figure><img src="media/muse-home.jpg" alt="muse 홈 화면. 칸별 필터와 오늘의 한 장 앨범 카드" loading="lazy" width="600" height="1304"><figcaption>홈, 오늘의 한 장</figcaption></figure>
+    <figure><img src="media/muse-shelf.jpg" alt="muse 서재 화면. 칸마다 대표 앨범 한 장은 앞면, 나머지는 책등으로 꽂혀 있다" loading="lazy" width="600" height="1304"><figcaption>서재, 칸마다 앞면과 책등</figcaption></figure>
+    <figure><img src="media/muse-playing.jpg" alt="muse 재생 화면. 재킷에서 빠져나온 레코드판과 톤암, 파형 진행 바" loading="lazy" width="600" height="1304"><figcaption>재생, 재킷에서 나온 판</figcaption></figure>
+    <figure><img src="media/muse-room.jpg" alt="muse 3D 레코드 방. 호두나무 선반에 판이 가득하고 천장에 샹들리에가 있다" loading="lazy" width="600" height="1304"><figcaption>3D 레코드 방</figcaption></figure>
+  </div>
+  <p class="cap"><span>iOS 시뮬레이터에서 직접 실행해 찍은 화면, 앨범은 예시 데이터</span><a href="https://github.com/leetin234/lp-music">코드 보기</a></p>
+  <div class="notes">
+    <div><h3>문제</h3><p>스트리밍 앱에서는 추천 목록에 휩쓸려 앨범을 한 번 듣고 잊기 쉽습니다. 내가 고른 앨범을 아끼며 다시 꺼내 듣는 경험을 만들고 싶었습니다.</p></div>
+    <div><h3>만든 것</h3><p>내려받은 음악 파일과 Apple Music 보관함 앨범을 서재 칸에 꽂고, 원형 랙을 돌려 골라 듣습니다. 파일 곡에는 레코드 질감을 내는 음향 효과를 직접 걸었습니다.</p></div>
+    <div><h3>기술</h3><p>SwiftData로 서재를 저장하고, AVAudioEngine으로 Wow &amp; Flutter, EQ, 잔향을 이었습니다. 레코드 방은 SceneKit으로 조명과 재질을 잡았고, 결제는 StoreKit 2로 기기 안에서 확인합니다.</p></div>
+  </div>
+  <div class="stack"><span>Swift</span><span>SwiftUI</span><span>SwiftData</span><span>AVAudioEngine</span><span>SceneKit</span><span>StoreKit 2</span></div>
+</section>
+
+<section class="wrap act" id="yeoul">
+  <div class="act-head">
+    <h2>여울<small>계곡에서 재료를 모아 캠프를 짓는 3D 게임</small></h2>
+    <p><b>개인 프로젝트, 개발 중</b>브라우저 WebGL 버전과 Godot 4 버전</p>
+  </div>
+  <div class="run">
+    <figure>
+      <div class="screen"><img src="media/yeoul.jpg" alt="여울 게임 화면. 개와 함께 산 능선에 선 캐릭터, 아래로 호수와 설산" loading="lazy" width="1280" height="720"></div>
+      <figcaption class="cap"><span>게임 실제 화면</span></figcaption>
+    </figure>
+    <div>
+      <p class="scenes-title">게임에서 하는 일</p>
+      <ol class="scenes">
+        <li><div class="row"><span class="tm">1</span><span class="say"><b>재료 모으기</b><span>개울가 돌, 마른 가지, 방수천을 찾음</span></span></div></li>
+        <li><div class="row"><span class="tm">2</span><span class="say"><b>캠프 짓기</b><span>화덕, 판자, 쉘터를 원하는 자리에 배치</span></span></div></li>
+        <li><div class="row"><span class="tm">3</span><span class="say"><b>낚시와 요리</b><span>송어를 잡아 굽거나 찌개를 끓임</span></span></div></li>
+        <li><div class="row"><span class="tm">4</span><span class="say"><b>날씨가 바뀜</b><span>맑음, 비, 눈이 지나가고 눈이 쌓임</span></span></div></li>
+      </ol>
+    </div>
+  </div>
+  <div class="stack"><span>JavaScript</span><span>WebGL</span><span>Godot 4</span></div>
+</section>
+
 <section class="wrap more" id="more">
   <h2>그 밖의 작업</h2>
   <ul class="list">
-    <li><a href="https://github.com/leetin234/lp-music"><b>LP 서재</b><span>앨범을 서재 칸에 꽂아 두고 레코드처럼 꺼내 듣는 음악 앱</span><em>SwiftUI, 개발 중</em></a></li>
     <li><a href="https://butwintrip.netlify.app"><b>BUTWIN TRIP</b><span>관광 데이터 안에서만 답하는 AI 챗봇 여행 웹</span><em>Vue 3, SSAFY 팀</em></a></li>
     <li><a href="https://github.com/leetin234/seven-days-away"><b>Seven Days Away</b><span>맨해튼 3D 거리에서 AI와 영어로 대화하는 게임</span><em>Three.js, 3인 팀</em></a></li>
-    <li><div><b>여울</b><span>칼 한 자루로 계곡에서 재료를 모아 캠프를 짓는 3D 캠핑 게임</span><em>WebGL, Godot 4, 개발 중</em></div></li>
     <li><div><b>우리 WON, Only ONE</b><span>계좌 1개와 카드 1장으로 금융생활을 묶고 AI가 한 달 단위로 혜택을 고르는 서비스 제안</span><em>우리은행 × SSAFY 공모전, 팀 onlyONE</em></div></li>
     <li><a href="https://github.com/leetin234/eatji"><b>eat지</b><span>예산 안에서 두 끼를 짜고 남은 재료를 다음 끼니에 쓰는 장보기 도우미</span><em>Next.js, 개발 중</em></a></li>
   </ul>
