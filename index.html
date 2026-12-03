@@ -4,175 +4,184 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>이태인 포트폴리오</title>
-<meta name="description" content="공연 큐를 짜던 이태인이 만든 차량 앱과 AI 서비스. 시연 영상과 장면별 큐시트로 정리했습니다.">
+<meta name="description" content="이태인이 만든 차량용 앱과 AI 서비스. 시연 영상과 함께 정리했습니다.">
 <meta property="og:title" content="이태인 포트폴리오">
-<meta property="og:description" content="무대 큐를 짜던 사람이 코드를 짭니다">
-<meta property="og:image" content="https://leetin234.github.io/portfolio/media/stadium.jpg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500&family=IBM+Plex+Sans+KR:wght@400;500;600;700&display=swap">
+<meta property="og:description" content="차량용 앱과 AI 서비스를 만들어 실제로 돌려 봤습니다">
+<meta property="og:image" content="https://leetin234.github.io/portfolio/media/slot.jpg">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{
-  --paper:oklch(96.5% .006 240);
-  --paper-2:oklch(93% .01 245);
-  --ink:oklch(25% .045 262);
-  --ink-2:oklch(38% .035 262);
-  --mute:oklch(50% .02 258);
-  --line:oklch(85% .012 250);
-  --tape:oklch(89% .16 100);
-  --tape-ink:oklch(26% .05 100);
-  --standby:oklch(58% .2 27);
-  --stage:oklch(22% .04 262);
-  --sans:"IBM Plex Sans KR",system-ui,-apple-system,sans-serif;
-  --mono:"IBM Plex Mono",ui-monospace,monospace;
-  --wrap:1200px;
-  --gut:clamp(20px,4vw,48px);
+  --bg:#ffffff;
+  --bg-2:oklch(97.5% .003 260);
+  --ink:oklch(21% .012 265);
+  --ink-2:oklch(40% .012 265);
+  --mute:oklch(55% .01 265);
+  --line:oklch(92.5% .004 265);
+  --accent:oklch(54% .19 262);
+  --accent-soft:oklch(95.5% .025 262);
+  --sans:"Pretendard Variable",Pretendard,system-ui,-apple-system,"Apple SD Gothic Neo",sans-serif;
+  --wrap:1160px;
+  --gut:clamp(20px,4vw,40px);
+  --tint-slot:oklch(94% .03 255);
+  --tint-stadium:oklch(93% .025 235);
+  --tint-route:oklch(95% .025 285);
+  --tint-trend:oklch(95% .01 250);
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html,body{overflow-x:clip}
 html{scroll-behavior:smooth}
-body{font-family:var(--sans);background:var(--paper);color:var(--ink);font-size:17px;line-height:1.6;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
+body{font-family:var(--sans);background:var(--bg);color:var(--ink);font-size:17px;line-height:1.65;letter-spacing:-.005em;-webkit-font-smoothing:antialiased;word-break:keep-all;overflow-wrap:break-word}
 a{color:inherit}
-a:focus-visible,button:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:4px}
 .wrap{max-width:var(--wrap);margin-inline:auto;padding-inline:var(--gut)}
-h1,h2,h3{text-wrap:balance}
-.tc{font-family:var(--mono);font-weight:500;font-variant-numeric:tabular-nums;letter-spacing:0}
+h1,h2,h3{text-wrap:balance;letter-spacing:-.025em}
+.num{font-variant-numeric:tabular-nums}
 
 /* 머리 */
-.top{display:flex;justify-content:space-between;align-items:center;padding-block:24px}
+.top{position:sticky;top:0;z-index:10;background:color-mix(in oklch,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(12px);-webkit-backdrop-filter:saturate(1.4) blur(12px);border-bottom:1px solid transparent;transition:border-color .2s}
+.top.scrolled{border-color:var(--line)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:60px}
 .top b{font-weight:700;font-size:17px}
-.top a{font-size:15px;color:var(--ink-2);text-decoration:none;border-bottom:1px solid var(--line)}
-.top a:hover{border-color:var(--ink)}
+.top nav{display:flex;gap:28px;font-size:15px}
+.top nav a{text-decoration:none;color:var(--ink-2)}
+.top nav a:hover{color:var(--ink)}
 
 /* 첫 화면 */
-.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(40px,6vw,96px);align-items:start;padding-top:clamp(40px,7vh,88px);padding-bottom:clamp(96px,14vh,160px)}
-.hero h1{font-size:clamp(40px,5.4vw,68px);font-weight:700;line-height:1.12;letter-spacing:-.025em}
-.hero p{margin-top:28px;font-size:19px;color:var(--ink-2);max-width:26em}
-.acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:36px}
-.btn{display:inline-block;padding:13px 22px;font-size:16px;font-weight:600;text-decoration:none;border:1.5px solid var(--ink);border-radius:4px;transition:background-color .15s,color .15s}
-.btn.primary{background:var(--ink);color:var(--paper)}
-.btn.primary:hover{background:var(--ink-2)}
-.btn:not(.primary):hover{background:var(--paper-2)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(40px,6vw,88px);align-items:center;padding-top:clamp(48px,9vh,104px);padding-bottom:clamp(96px,13vh,144px)}
+.hero h1{font-size:clamp(38px,4.8vw,60px);font-weight:700;line-height:1.16}
+.hero p{margin-top:24px;font-size:19px;color:var(--ink-2);max-width:27em;line-height:1.6}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:36px}
+.btn{display:inline-flex;align-items:center;height:48px;padding:0 22px;font-size:16px;font-weight:600;text-decoration:none;border-radius:10px;transition:background-color .15s,box-shadow .15s}
+.btn.primary{background:var(--ink);color:#fff}
+.btn.primary:hover{background:oklch(32% .012 265)}
+.btn.ghost{box-shadow:inset 0 0 0 1px var(--line);color:var(--ink)}
+.btn.ghost:hover{background:var(--bg-2)}
 
-/* 큐시트 표 */
-.sheet{border-top:2px solid var(--ink)}
-.sheet-head{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:space-between;align-items:baseline;padding:12px 0 10px;font-size:14px;color:var(--mute)}
-.sheet-head strong{color:var(--ink);font-weight:600;font-size:15px}
-.sheet ol{list-style:none}
-.sheet li a{display:grid;grid-template-columns:48px minmax(0,1fr) auto;gap:16px;align-items:baseline;padding:16px 0;border-top:1px solid var(--line);text-decoration:none}
-.sheet li:last-child a{border-bottom:1px solid var(--line)}
-.sheet .q{font-family:var(--mono);font-weight:500;font-size:14px;background:var(--tape);color:var(--tape-ink);padding:2px 6px;justify-self:start}
-.sheet .t{font-size:18px;font-weight:600;line-height:1.35}
-.sheet .t span{display:block;font-size:15px;font-weight:400;color:var(--mute);margin-top:3px}
-.sheet .d{font-size:14px;color:var(--mute)}
-.sheet li a:hover .t{text-decoration:underline;text-underline-offset:4px}
+.index{list-style:none;border-top:1px solid var(--line)}
+.index a{display:grid;grid-template-columns:104px minmax(0,1fr) auto;gap:18px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line);text-decoration:none}
+.index img{width:104px;aspect-ratio:16/10;object-fit:cover;border-radius:8px;background:var(--bg-2);box-shadow:0 0 0 1px var(--line);transition:transform .25s ease}
+.index .t{font-size:17px;font-weight:650;line-height:1.35}
+.index .t span{display:block;font-size:15px;font-weight:400;color:var(--mute);margin-top:3px}
+.index .d{font-size:14px;color:var(--mute)}
+.index a:hover img{transform:scale(1.03)}
+.index a:hover .t{color:var(--accent)}
 
 /* 작품 */
-.act{padding-top:clamp(96px,12vw,152px)}
-.act + .act{padding-top:clamp(120px,14vw,176px)}
-.act-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:end;padding-bottom:28px;border-bottom:2px solid var(--ink)}
-.act-head h2{font-size:clamp(36px,4.2vw,56px);font-weight:700;line-height:1.08;letter-spacing:-.025em}
-.act-head h2 small{display:block;font-size:clamp(20px,1.8vw,24px);font-weight:600;letter-spacing:-.01em;line-height:1.4;margin-top:12px}
+.act{padding-top:clamp(96px,11vw,144px);scroll-margin-top:40px}
+.act-head{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);align-items:end}
+.act-head h2{font-size:clamp(34px,4vw,52px);font-weight:700;line-height:1.1}
+.act-head h2 small{display:block;font-size:clamp(19px,1.7vw,22px);font-weight:500;letter-spacing:-.015em;color:var(--ink-2);line-height:1.45;margin-top:12px}
 .act-head p{font-size:15px;color:var(--mute);line-height:1.55}
 .act-head p b{display:block;color:var(--ink);font-weight:600;font-size:16px;margin-bottom:2px}
 
-.run{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);margin-top:36px;align-items:start}
-.screen{background:var(--stage);padding:10px;border-radius:6px}
-.screen video,.screen img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:3px;background:var(--stage)}
-.screen img{object-fit:contain;background:oklch(97% .005 250)}
+.run{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(24px,4vw,56px);margin-top:40px;align-items:start}
+.screen{padding:clamp(10px,1.6vw,18px);border-radius:16px;background:var(--tint)}
+.screen video,.screen img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;border-radius:8px;background:var(--ink);box-shadow:0 1px 2px oklch(20% .02 260 / .08),0 12px 32px -12px oklch(20% .04 260 / .28)}
+.screen img{object-fit:contain;background:#fff}
+#slot{--tint:var(--tint-slot)} #stadium{--tint:var(--tint-stadium)} #route{--tint:var(--tint-route)} #trend{--tint:var(--tint-trend)}
 .cap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;margin-top:12px;font-size:14px;color:var(--mute)}
-.cap a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1.5px solid var(--tape-ink)}
-.cap a:hover{background:var(--tape)}
+.cap a{color:var(--accent);font-weight:600;text-decoration:none}
+.cap a:hover{text-decoration:underline;text-underline-offset:3px}
 
-.cues{list-style:none;border-top:1px solid var(--ink)}
-.cues li{border-bottom:1px solid var(--line)}
-.cues button,.cues .row{all:unset;box-sizing:border-box;display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;width:100%;padding:13px 8px 13px 0;cursor:pointer;transition:background-color .2s}
-.cues .row{cursor:default}
-.cues .tc{font-size:14px;color:var(--mute);padding-top:2px;padding-left:8px}
-.cues .say{font-size:16px;line-height:1.5}
-.cues .say b{display:block;font-weight:600}
-.cues .say span{color:var(--ink-2);font-size:15px}
-.cues button:hover{background:var(--paper-2)}
-.cues button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
-.cues li.on button{background:var(--tape)}
-.cues li.on .tc{color:var(--tape-ink)}
-.cues li.on .tc::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--standby);margin-right:6px;vertical-align:1px}
-.cue-note{font-size:13px;color:var(--mute);margin-top:12px}
+.scenes-title{font-size:14px;font-weight:600;color:var(--mute);margin-bottom:8px}
+.scenes{list-style:none;display:grid;gap:4px}
+.scenes button,.scenes .row{all:unset;box-sizing:border-box;position:relative;display:grid;grid-template-columns:52px minmax(0,1fr);gap:12px;width:100%;padding:12px 14px;border-radius:10px;cursor:pointer;overflow:hidden;transition:background-color .2s}
+.scenes .row{cursor:default}
+.scenes .tm{font-size:14px;color:var(--mute);padding-top:1px;font-variant-numeric:tabular-nums}
+.scenes .say{font-size:16px;line-height:1.5}
+.scenes .say b{display:block;font-weight:600}
+.scenes .say span{color:var(--ink-2);font-size:15px}
+.scenes button:hover{background:var(--bg-2)}
+.scenes button:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.scenes .bar{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--accent)}
+.scenes li.on button{background:var(--accent-soft)}
+.scenes li.on .tm{color:var(--accent);font-weight:600}
 
-.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.5vw,48px);margin-top:56px}
-.notes h3{font-size:15px;font-weight:600;color:var(--mute);margin-bottom:10px}
+.notes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,3.5vw,48px);margin-top:56px;padding-top:32px;border-top:1px solid var(--line)}
+.notes h3{font-size:15px;font-weight:600;color:var(--mute);letter-spacing:0;margin-bottom:10px}
 .notes p{font-size:16px;color:var(--ink-2);max-width:34em}
-.notes .big{display:block;font-size:clamp(22px,2vw,26px);font-weight:700;line-height:1.3;letter-spacing:-.015em;color:var(--ink);margin-bottom:10px}
-.stack{display:flex;flex-wrap:wrap;gap:8px 20px;margin-top:32px;font-size:15px;color:var(--mute)}
-.stack a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1.5px solid var(--tape-ink)}
-.stack a:hover{background:var(--tape)}
+.stats{display:grid;gap:14px;margin-bottom:12px}
+.stat{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.stat strong{font-size:clamp(26px,2.4vw,32px);font-weight:700;letter-spacing:-.03em;line-height:1.1;font-variant-numeric:tabular-nums}
+.stat span{font-size:15px;color:var(--mute)}
+.stack{display:flex;flex-wrap:wrap;gap:8px;margin-top:28px;align-items:center}
+.stack span{font-size:14px;color:var(--ink-2);background:var(--bg-2);border-radius:999px;padding:5px 12px}
+.stack a{margin-left:auto;font-size:15px;color:var(--accent);font-weight:600;text-decoration:none}
+.stack a:hover{text-decoration:underline;text-underline-offset:3px}
 
-/* 그 밖의 작업, 이력 */
-.more{padding-top:clamp(128px,14vw,184px)}
-.more h2,.about h2{font-size:clamp(32px,3.4vw,44px);font-weight:700;letter-spacing:-.02em;line-height:1.15}
-.list{margin-top:28px;border-top:2px solid var(--ink);list-style:none}
-.list li > a,.list li > div{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr) minmax(0,11rem);gap:24px;padding:18px 0;border-bottom:1px solid var(--line);text-decoration:none;align-items:baseline}
-.list b{font-size:18px;font-weight:600}
+/* 그 밖의 작업, 소개 */
+.more{padding-top:clamp(128px,13vw,176px)}
+.more h2,.about h2{font-size:clamp(30px,3.2vw,40px);font-weight:700;line-height:1.2}
+.list{margin-top:28px;list-style:none;border-top:1px solid var(--line)}
+.list li > a,.list li > div{display:grid;grid-template-columns:minmax(0,13rem) minmax(0,1fr) minmax(0,13rem);gap:24px;padding:20px 0;border-bottom:1px solid var(--line);text-decoration:none;align-items:baseline}
+.list b{font-size:17px;font-weight:650}
 .list span{color:var(--ink-2);font-size:16px}
 .list em{font-style:normal;font-size:14px;color:var(--mute);text-align:right}
-.list li a:hover b{text-decoration:underline;text-underline-offset:4px}
+.list li > a:hover b{color:var(--accent)}
 
-.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);padding-top:clamp(120px,13vw,168px);padding-bottom:120px}
+.about{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(32px,5vw,80px);padding-top:clamp(120px,12vw,160px);padding-bottom:120px}
 .about .lead{margin-top:20px;color:var(--ink-2);max-width:30em}
-.facts{margin-top:28px;font-size:15px;color:var(--mute)}
-.facts p+p{margin-top:8px}
-.facts b{color:var(--ink);font-weight:600;margin-right:10px}
-.history{list-style:none;border-top:2px solid var(--ink)}
-.history li{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);gap:20px;padding:18px 0;border-bottom:1px solid var(--line)}
-.history .tc{font-size:14px;color:var(--mute);padding-top:3px}
+.facts{margin-top:28px;display:grid;gap:10px;font-size:15px;color:var(--ink-2)}
+.facts b{display:block;color:var(--mute);font-weight:600;font-size:14px;margin-bottom:2px}
+.history{list-style:none;border-top:1px solid var(--line)}
+.history li{display:grid;grid-template-columns:minmax(0,11rem) minmax(0,1fr);gap:20px;padding:20px 0;border-bottom:1px solid var(--line)}
+.history .when{font-size:15px;color:var(--mute);font-variant-numeric:tabular-nums}
 .history b{font-weight:600;font-size:17px}
 .history span{display:block;color:var(--mute);font-size:15px}
 
-footer{background:linear-gradient(var(--line),var(--line)) center top/calc(100% - 2*var(--gut)) 1px no-repeat;padding-block:32px 56px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:15px;color:var(--mute)}
+footer{background:var(--bg-2)}
+footer .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;padding-block:36px 48px;font-size:15px;color:var(--mute)}
 footer nav{display:flex;gap:24px}
-footer a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1.5px solid var(--tape-ink)}
+footer a{color:var(--ink);font-weight:600;text-decoration:none}
+footer a:hover{color:var(--accent)}
 
 @media (max-width:900px){
   body{font-size:16px}
+  .top nav a:not(.keep){display:none}
   .hero,.act-head,.run,.about{grid-template-columns:minmax(0,1fr)}
-  .hero{padding-top:24px}
+  .hero{padding-top:32px;gap:48px}
   .hero p{font-size:17px}
+  .hero h1 br{display:none}
+  .index a{grid-template-columns:88px minmax(0,1fr)}
+  .index img{width:88px}
+  .index .d{display:none}
   .notes{grid-template-columns:minmax(0,1fr);gap:28px;margin-top:40px}
-  .list li a{grid-template-columns:minmax(0,1fr);gap:4px}
+  .list li > a,.list li > div{grid-template-columns:minmax(0,1fr);gap:4px}
   .list em{text-align:left}
   .history li{grid-template-columns:minmax(0,1fr);gap:2px}
+  .stack a{margin-left:0;width:100%;margin-top:4px}
 }
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  .btn,.cues button{transition:none}
+  *{transition:none!important}
 }
 </style>
 </head>
 <body>
-<header class="wrap top">
-  <b>이태인</b>
-  <a href="mailto:leetin234@gmail.com">leetin234@gmail.com</a>
+<header class="top">
+  <div class="wrap">
+    <b>이태인</b>
+    <nav><a href="#slot">프로젝트</a><a href="#about">소개</a><a href="https://github.com/leetin234">GitHub</a><a class="keep" href="mailto:leetin234@gmail.com">메일</a></nav>
+  </div>
 </header>
 
 <main>
 <section class="wrap hero">
   <div>
-    <h1>무대 큐를 짜던 사람이 코드를 짭니다</h1>
-    <p>3년간 공연을 기획하고 운영했습니다. 지금은 정해진 순간에 정확히 움직이는 서비스를 만듭니다.</p>
+    <h1>실제로 돌아가는 서비스를<br>끝까지 만듭니다</h1>
+    <p>삼성청년SW·AI아카데미 16기 이태인입니다. 차량용 앱 공모전과 AI 해커톤에 낸 작업을 시연 영상과 함께 정리했습니다.</p>
     <div class="acts">
       <a class="btn primary" href="#slot">프로젝트 보기</a>
-      <a class="btn" href="mailto:leetin234@gmail.com">메일 보내기</a>
+      <a class="btn ghost" href="mailto:leetin234@gmail.com">메일 보내기</a>
     </div>
   </div>
-  <nav class="sheet" aria-label="프로젝트 목록">
-    <div class="sheet-head"><strong>오늘의 큐시트</strong><span>모두 실제로 돌아가는 상태로 제출했습니다</span></div>
-    <ol>
-      <li><a href="#slot"><span class="q">Q1</span><span class="t">SLOT CHAIN<span>늦을 것 같으면 예약끼리 시간을 바꾸는 차량 앱</span></span><span class="d tc">2026.11</span></a></li>
-      <li><a href="#stadium"><span class="q">Q2</span><span class="t">STADIUM LIVE<span>야구 중계에 맞춰 차 안 조명과 바람을 움직이는 앱</span></span><span class="d tc">2026.11</span></a></li>
-      <li><a href="#route"><span class="q">Q3</span><span class="t">RouteMaker<span>공고 마감에서 거꾸로 시험 일정을 짜는 AI 서비스</span></span><span class="d tc">2026.11</span></a></li>
-      <li><a href="#trend"><span class="q">Q4</span><span class="t">Trend AI<span>여러 AI 코딩 도구를 한 작업판에서 지휘하는 앱</span></span><span class="d tc">2026.12</span></a></li>
-    </ol>
-  </nav>
+  <ol class="index" aria-label="대표 프로젝트">
+    <li><a href="#slot"><img src="media/slot.jpg" alt=""><span class="t">SLOT CHAIN<span>늦을 것 같으면 예약끼리 시간을 바꾸는 차량 앱</span></span><span class="d num">2026.11</span></a></li>
+    <li><a href="#stadium"><img src="media/stadium.jpg" alt=""><span class="t">STADIUM LIVE<span>야구 중계에 맞춰 차 안 조명과 바람을 움직이는 앱</span></span><span class="d num">2026.11</span></a></li>
+    <li><a href="#route"><img src="media/route.jpg" alt=""><span class="t">RouteMaker<span>공고 마감에서 거꾸로 시험 일정을 짜는 AI 서비스</span></span><span class="d num">2026.11</span></a></li>
+    <li><a href="#trend"><img src="media/trend.jpg" alt=""><span class="t">Trend AI<span>여러 AI 코딩 도구를 한 작업판에서 다루는 앱</span></span><span class="d num">2026.12</span></a></li>
+  </ol>
 </section>
 
 <section class="wrap act" id="slot">
@@ -183,21 +192,30 @@ footer a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1.5
   <div class="run">
     <figure>
       <div class="screen"><video src="media/slot.mp4" poster="media/slot.jpg" muted loop playsinline preload="metadata" aria-label="SLOT CHAIN 시연 영상"></video></div>
-      <figcaption class="cap"><span>실제 에뮬레이터 녹화에서 20초</span><a href="https://github.com/leetin234/slot-chain">전체 시연과 코드</a></figcaption>
+      <figcaption class="cap"><span>에뮬레이터 실제 화면 녹화, 20초</span><a href="https://github.com/leetin234/slot-chain">전체 시연과 코드</a></figcaption>
     </figure>
-    <ol class="cues" aria-label="SLOT CHAIN 장면별 큐">
-      <li><button data-t="0"><span class="tc">00:00</span><span class="say"><b>예약 6:00, 도착 예정 5:56</b><span>시속 40km로 식당까지 가는 중</span></span></button></li>
-      <li><button data-t="2"><span class="tc">00:02</span><span class="say"><b>정체 14분, 도착 6:10</b><span>"10분 늦을 것 같아요" 알림이 뜸</span></span></button></li>
-      <li><button data-t="4"><span class="tc">00:04</span><span class="say"><b>세 팀 순환 교환을 제안</b><span>나 6:15, 손님B 6:30, 손님C 6:00으로</span></span></button></li>
-      <li><button data-t="16"><span class="tc">00:16</span><span class="say"><b>세 팀이 동의, 일정 확정</b><span>예약 변경과 내비 목적지를 한 번에 바꿈</span></span></button></li>
-    </ol>
+    <div>
+      <p class="scenes-title">영상 속 장면</p>
+      <ol class="scenes">
+        <li><button data-t="0"><span class="tm">0:00</span><span class="say"><b>예약 6:00, 도착 예정 5:56</b><span>시속 40km로 식당까지 가는 중</span></span><i class="bar"></i></button></li>
+        <li><button data-t="2"><span class="tm">0:02</span><span class="say"><b>정체 14분, 도착 6:10</b><span>"10분 늦을 것 같아요" 알림이 뜸</span></span><i class="bar"></i></button></li>
+        <li><button data-t="4"><span class="tm">0:04</span><span class="say"><b>세 팀 순환 교환을 제안</b><span>나 6:15, 손님B 6:30, 손님C 6:00으로</span></span><i class="bar"></i></button></li>
+        <li><button data-t="16"><span class="tm">0:16</span><span class="say"><b>세 팀이 동의, 일정 확정</b><span>예약 변경과 내비 목적지를 한 번에 바꿈</span></span><i class="bar"></i></button></li>
+      </ol>
+    </div>
   </div>
   <div class="notes">
     <div><h3>문제</h3><p>차가 막혀 예약에 늦으면 손님은 자리를 잃고 식당은 빈 테이블을 떠안습니다. 운전 중이라 전화로 조율하기도 어렵습니다.</p></div>
     <div><h3>맡은 일</h3><p>같은 식당 예약 팀들 사이에서 가능한 시간 교환을 모두 계산해 대기가 가장 적은 배치를 고르는 엔진을 만들었습니다. 중간에 한 곳이라도 실패하면 전부 되돌립니다.</p></div>
-    <div><h3>결과</h3><p><span class="big">늦는 팀 2팀에서 0팀, 전체 대기 32분에서 13분</span>시연 시나리오 기준입니다. Pleos 내비가 새 목적지로 안내를 시작하는 것까지 확인했습니다.</p></div>
+    <div><h3>결과</h3>
+      <div class="stats">
+        <div class="stat"><strong>2팀 → 0팀</strong><span>늦는 팀</span></div>
+        <div class="stat"><strong>32분 → 13분</strong><span>전체 대기</span></div>
+      </div>
+      <p>시연 시나리오 기준입니다. Pleos 내비가 새 목적지로 안내를 시작하는 것까지 확인했습니다.</p>
+    </div>
   </div>
-  <p class="stack"><span>Kotlin, Jetpack Compose, Android Automotive, Pleos NaviHelper</span><a href="https://github.com/leetin234/slot-chain/releases/latest">APK 받기</a></p>
+  <div class="stack"><span>Kotlin</span><span>Jetpack Compose</span><span>Android Automotive</span><span>Pleos NaviHelper</span><a href="https://github.com/leetin234/slot-chain/releases/latest">APK 받기</a></div>
 </section>
 
 <section class="wrap act" id="stadium">
@@ -208,21 +226,30 @@ footer a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1.5
   <div class="run">
     <figure>
       <div class="screen"><video src="media/stadium.mp4" poster="media/stadium.jpg" muted loop playsinline preload="metadata" aria-label="STADIUM LIVE 시연 영상"></video></div>
-      <figcaption class="cap"><span>실제 에뮬레이터 녹화에서 16초</span><a href="https://github.com/leetin234/stadium-live">전체 시연과 코드</a></figcaption>
+      <figcaption class="cap"><span>에뮬레이터 실제 화면 녹화, 16초</span><a href="https://github.com/leetin234/stadium-live">전체 시연과 코드</a></figcaption>
     </figure>
-    <ol class="cues" aria-label="STADIUM LIVE 장면별 큐">
-      <li><button data-t="0"><span class="tc">00:00</span><span class="say"><b>9회말, 4대 3으로 뒤진 상황</b><span>심박 소리 132bpm, 실내 조명은 붉게</span></span></button></li>
-      <li><button data-t="2"><span class="tc">00:02</span><span class="say"><b>타구음 "딱"</b><span>조명이 흰빛으로 번쩍, 송풍 최대</span></span></button></li>
-      <li><button data-t="6"><span class="tc">00:06</span><span class="say"><b>공이 외야로 날아가는 동안</b><span>조명을 낮추고 심박을 다시 올림</span></span></button></li>
-      <li><button data-t="8"><span class="tc">00:08</span><span class="say"><b>끝내기 역전 적시타, 5대 4</b><span>응원팀 색 조명과 함성</span></span></button></li>
-    </ol>
+    <div>
+      <p class="scenes-title">영상 속 장면</p>
+      <ol class="scenes">
+        <li><button data-t="0"><span class="tm">0:00</span><span class="say"><b>9회말, 4대 3으로 뒤진 상황</b><span>심박 소리 132bpm, 실내 조명은 붉게</span></span><i class="bar"></i></button></li>
+        <li><button data-t="2"><span class="tm">0:02</span><span class="say"><b>타구음 "딱"</b><span>조명이 흰빛으로 번쩍, 송풍 최대</span></span><i class="bar"></i></button></li>
+        <li><button data-t="6"><span class="tm">0:06</span><span class="say"><b>공이 외야로 날아가는 동안</b><span>조명을 낮추고 심박을 다시 올림</span></span><i class="bar"></i></button></li>
+        <li><button data-t="8"><span class="tm">0:08</span><span class="say"><b>끝내기 역전 적시타, 5대 4</b><span>응원팀 색 조명과 함성</span></span><i class="bar"></i></button></li>
+      </ol>
+    </div>
   </div>
   <div class="notes">
     <div><h3>문제</h3><p>운전 중에는 화면을 볼 수 없어서, 라디오 중계만으로는 경기의 긴장감이 잘 전해지지 않습니다.</p></div>
-    <div><h3>맡은 일</h3><p>공연 큐를 짜듯 경기 흐름에 심박, 타구음, 함성을 얹고 실내 조명과 송풍까지 움직이게 설계했습니다. 중계 재생 위치 하나를 기준으로 계산해서 멈추거나 되감아도 연출이 어긋나지 않습니다.</p></div>
-    <div><h3>결과</h3><p><span class="big">25ms마다 다시 맞추는 동기화 엔진</span>심박 96에서 132bpm까지 상황에 따라 바뀌고, 테스트 13개로 동기화를 검증했습니다.</p></div>
+    <div><h3>맡은 일</h3><p>경기 흐름에 맞춰 심박, 타구음, 함성을 얹고 실내 조명과 송풍까지 움직이게 설계했습니다. 중계 재생 위치 하나를 기준으로 계산해서 멈추거나 되감아도 효과가 어긋나지 않습니다.</p></div>
+    <div><h3>결과</h3>
+      <div class="stats">
+        <div class="stat"><strong>25ms</strong><span>마다 효과 재계산</span></div>
+        <div class="stat"><strong>13개</strong><span>테스트</span></div>
+      </div>
+      <p>심박은 상황에 따라 96에서 132bpm까지 바뀝니다.</p>
+    </div>
   </div>
-  <p class="stack"><span>Kotlin, Media3 ExoPlayer, Pleos Vehicle SDK</span><a href="https://github.com/leetin234/stadium-live/releases/latest">APK 받기</a></p>
+  <div class="stack"><span>Kotlin</span><span>Media3 ExoPlayer</span><span>Pleos Vehicle SDK</span><a href="https://github.com/leetin234/stadium-live/releases/latest">APK 받기</a></div>
 </section>
 
 <section class="wrap act" id="route">
@@ -233,26 +260,34 @@ footer a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1.5
   <div class="run">
     <figure>
       <div class="screen"><video src="media/route.mp4" poster="media/route.jpg" muted loop playsinline preload="metadata" aria-label="RouteMaker 시연 영상"></video></div>
-      <figcaption class="cap"><span>발표용 시연 영상에서 20초</span><a href="https://jobparser-production.up.railway.app">서비스 써 보기</a></figcaption>
+      <figcaption class="cap"><span>발표용 시연 영상, 20초</span><a href="https://jobparser-production.up.railway.app">서비스 써 보기</a></figcaption>
     </figure>
-    <ol class="cues" aria-label="RouteMaker 장면별 큐">
-      <li><button data-t="0"><span class="tc">00:00</span><span class="say"><b>공고를 붙여 넣음</b><span>AI가 마감일과 자격 요건을 뽑음</span></span></button></li>
-      <li><button data-t="4"><span class="tc">00:04</span><span class="say"><b>요건마다 원문과 대조</b><span>근거가 확인된 요건만 화면에 남김</span></span></button></li>
-      <li><button data-t="12"><span class="tc">00:12</span><span class="say"><b>부족한 시험을 찾음</b><span>토익 점수가 모자라다고 표시</span></span></button></li>
-      <li><button data-t="16"><span class="tc">00:16</span><span class="say"><b>마감 전 결과가 나오는 회차</b><span>접수일과 성적 발표일로 역산</span></span></button></li>
-    </ol>
+    <div>
+      <p class="scenes-title">영상 속 장면</p>
+      <ol class="scenes">
+        <li><button data-t="0"><span class="tm">0:00</span><span class="say"><b>공고를 붙여 넣음</b><span>AI가 마감일과 자격 요건을 뽑음</span></span><i class="bar"></i></button></li>
+        <li><button data-t="4"><span class="tm">0:04</span><span class="say"><b>요건마다 원문과 대조</b><span>근거가 확인된 요건만 화면에 남김</span></span><i class="bar"></i></button></li>
+        <li><button data-t="12"><span class="tm">0:12</span><span class="say"><b>부족한 시험을 찾음</b><span>토익 점수가 모자라다고 표시</span></span><i class="bar"></i></button></li>
+        <li><button data-t="16"><span class="tm">0:16</span><span class="say"><b>마감 전 결과가 나오는 회차</b><span>접수일과 성적 발표일로 역산</span></span><i class="bar"></i></button></li>
+      </ol>
+    </div>
   </div>
   <div class="notes">
     <div><h3>문제</h3><p>공고마다 마감과 요건이 달라서, 시험을 언제 봐야 마감 전에 성적이 나오는지 지원자가 일일이 계산해야 합니다.</p></div>
     <div><h3>맡은 일</h3><p>홈, 내 공고, 일정 화면을 디자인하고 실제 API에 연결했습니다. 공고 PDF 업로드와 발표용 시연 영상도 만들었습니다.</p></div>
-    <div><h3>결과</h3><p><span class="big">4일 만에 실서비스 배포</span>실제 공고 20건으로 AI 추출 결과를 세 번 반복해 측정했습니다.</p></div>
+    <div><h3>결과</h3>
+      <div class="stats">
+        <div class="stat"><strong>4일</strong><span>만에 실서비스 배포</span></div>
+        <div class="stat"><strong>20건 × 3회</strong><span>실제 공고로 추출 측정</span></div>
+      </div>
+    </div>
   </div>
-  <p class="stack"><span>Python, FastAPI, Claude API, Railway</span><a href="https://jobparser-production.up.railway.app">서비스 주소</a></p>
+  <div class="stack"><span>Python</span><span>FastAPI</span><span>Claude API</span><span>Railway</span><a href="https://jobparser-production.up.railway.app">서비스 주소</a></div>
 </section>
 
 <section class="wrap act" id="trend">
   <div class="act-head">
-    <h2>Trend AI<small>여러 AI 코딩 도구를 한 작업판에서 지휘합니다</small></h2>
+    <h2>Trend AI<small>여러 AI 코딩 도구를 한 작업판에서 다룹니다</small></h2>
     <p><b>개인 프로젝트</b>Windows와 macOS 데스크톱 앱</p>
   </div>
   <div class="run">
@@ -260,19 +295,28 @@ footer a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1.5
       <div class="screen"><img src="media/trend.jpg" alt="Trend AI 작업 흐름 화면. 기획, 이미지 준비, 영상 생성, 편집 단계마다 담당 AI가 나뉘어 있다" loading="lazy"></div>
       <figcaption class="cap"><span>앱의 작업 흐름 화면</span><a href="https://github.com/leetin234/trend-ai">코드 보기</a></figcaption>
     </figure>
-    <ol class="cues" aria-label="Trend AI 작업 단계">
-      <li><div class="row"><span class="tc">1단계</span><span class="say"><b>기획</b><span>담당 AI에게 목표와 지시를 붙임</span></span></div></li>
-      <li><div class="row"><span class="tc">2단계</span><span class="say"><b>이미지 준비</b><span>앞 단계 결과가 자동으로 넘어옴</span></span></div></li>
-      <li><div class="row"><span class="tc">3단계</span><span class="say"><b>영상 생성</b><span>다른 AI가 이어 받아 작업</span></span></div></li>
-      <li><div class="row"><span class="tc">4단계</span><span class="say"><b>편집</b><span>같은 파일을 동시에 고치지 않게 나눔</span></span></div></li>
-    </ol>
+    <div>
+      <p class="scenes-title">작업 흐름</p>
+      <ol class="scenes">
+        <li><div class="row"><span class="tm">1</span><span class="say"><b>기획</b><span>담당 AI에게 목표와 지시를 붙임</span></span></div></li>
+        <li><div class="row"><span class="tm">2</span><span class="say"><b>이미지 준비</b><span>앞 단계 결과가 자동으로 넘어옴</span></span></div></li>
+        <li><div class="row"><span class="tm">3</span><span class="say"><b>영상 생성</b><span>다른 AI가 이어 받아 작업</span></span></div></li>
+        <li><div class="row"><span class="tm">4</span><span class="say"><b>편집</b><span>같은 파일을 동시에 고치지 않게 나눔</span></span></div></li>
+      </ol>
+    </div>
   </div>
   <div class="notes">
     <div><h3>문제</h3><p>AI 코딩 도구를 여러 개 쓰면 터미널을 오가며 같은 설명을 반복하고, 서로 같은 파일을 덮어쓰는 일이 잦았습니다.</p></div>
     <div><h3>맡은 일</h3><p>작업을 단계로 나누고 단계마다 담당 AI를 정하면 결과가 다음 단계로 넘어가게 만들었습니다. 각 서비스의 공식 프로그램을 그대로 실행하고 로그인 정보에는 손대지 않습니다.</p></div>
-    <div><h3>결과</h3><p><span class="big">AI 세션 8개를 한 화면에서 동시에</span>단위 테스트 27개를 갖췄고 Windows 실행 파일까지 만들었습니다.</p></div>
+    <div><h3>결과</h3>
+      <div class="stats">
+        <div class="stat"><strong>8개</strong><span>AI 세션 동시 실행</span></div>
+        <div class="stat"><strong>27개</strong><span>단위 테스트</span></div>
+      </div>
+      <p>Windows 실행 파일까지 만들었습니다.</p>
+    </div>
   </div>
-  <p class="stack"><span>Electron, node-pty, xterm.js</span></p>
+  <div class="stack"><span>Electron</span><span>node-pty</span><span>xterm.js</span></div>
 </section>
 
 <section class="wrap more" id="more">
@@ -289,38 +333,52 @@ footer a{color:var(--ink);font-weight:600;text-decoration:none;border-bottom:1.5
 
 <section class="wrap about" id="about">
   <div>
-    <h2>공연이 끝날 때까지 책임지던 습관</h2>
-    <p class="lead">작곡을 전공하고 공연 기획과 운영을 했습니다. 관객이 어디서 불편한지 찾고, 제안서로 설득하고, 당일 생긴 문제를 현장에서 풀었습니다. 개발도 같은 순서로 합니다. 누가 언제 불편한지 먼저 정하고, 제출이나 배포까지 마칩니다.</p>
+    <h2>소개</h2>
+    <p class="lead">작곡을 전공하고 3년 가까이 공연 기획과 운영을 하다가 개발로 넘어왔습니다. 지금은 삼성청년SW·AI아카데미에서 웹과 AI를 배우며, 공모전과 해커톤에 실제로 동작하는 결과물을 내고 있습니다.</p>
     <div class="facts">
       <p><b>기술</b>Python, Kotlin, Swift, TypeScript, FastAPI, Vue, Jetpack Compose, SwiftUI, Electron</p>
       <p><b>자격</b>SQLD, ADsP, 컴퓨터활용능력 2급, GA4, 문화예술교육사 2급, OPIc IH</p>
     </div>
   </div>
   <ol class="history">
-    <li><span class="tc">2026.07 ~</span><div><b>삼성청년SW·AI아카데미 16기</b><span>웹과 AI 과정</span></div></li>
-    <li><span class="tc">2024.06 ~ 2025.12</span><div><b>나무예술기획</b><span>공연 기획과 운영, 기업과 공공기관 대상 제안 영업</span></div></li>
-    <li><span class="tc">2023.02 ~ 2023.12</span><div><b>세종시문화관광재단</b><span>문화 프로그램 기획과 운영</span></div></li>
+    <li><span class="when">2026.07 ~</span><div><b>삼성청년SW·AI아카데미 16기</b><span>웹과 AI 과정</span></div></li>
+    <li><span class="when">2024.06 ~ 2025.12</span><div><b>나무예술기획</b><span>공연 기획과 운영, 기업과 공공기관 대상 제안 영업</span></div></li>
+    <li><span class="when">2023.02 ~ 2023.12</span><div><b>세종시문화관광재단</b><span>문화 프로그램 기획과 운영</span></div></li>
   </ol>
 </section>
 </main>
 
-<footer class="wrap">
-  <span>이태인</span>
-  <nav><a href="mailto:leetin234@gmail.com">leetin234@gmail.com</a><a href="https://github.com/leetin234">GitHub</a></nav>
+<footer>
+  <div class="wrap">
+    <span>이태인</span>
+    <nav><a href="mailto:leetin234@gmail.com">leetin234@gmail.com</a><a href="https://github.com/leetin234">GitHub</a></nav>
+  </div>
 </footer>
 
 <script>
-// 화면에 보이는 영상만 재생하고, 재생 위치에 맞는 큐 줄을 표시한다.
+const topBar = document.querySelector('.top');
+const onScroll = () => topBar.classList.toggle('scrolled', scrollY > 8);
+addEventListener('scroll', onScroll, { passive: true }); onScroll();
+
+// 영상 재생 위치에 맞춰 장면 목록을 표시하고, 장면을 누르면 그 위치로 넘어간다.
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.querySelectorAll('.run').forEach(run => {
   const v = run.querySelector('video');
   if (!v) return;
-  const items = [...run.querySelectorAll('.cues li')];
+  const items = [...run.querySelectorAll('.scenes li')];
   const times = items.map(li => +li.querySelector('button').dataset.t);
   const mark = () => {
+    const t = v.currentTime, end = v.duration || times[times.length - 1] + 4;
     let k = 0;
-    times.forEach((t, i) => { if (v.currentTime + 0.05 >= t) k = i; });
-    items.forEach((li, i) => li.classList.toggle('on', i === k));
+    times.forEach((s, i) => { if (t + 0.05 >= s) k = i; });
+    items.forEach((li, i) => {
+      li.classList.toggle('on', i === k);
+      const bar = li.querySelector('.bar');
+      if (i === k) {
+        const a = times[i], b = times[i + 1] ?? end;
+        bar.style.width = Math.min(100, Math.max(0, (t - a) / (b - a) * 100)) + '%';
+      } else bar.style.width = '0';
+    });
   };
   v.addEventListener('timeupdate', mark);
   v.addEventListener('seeked', mark);
