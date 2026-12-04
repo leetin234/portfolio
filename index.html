@@ -79,7 +79,7 @@ h1,h2,h3{text-wrap:balance;letter-spacing:-.025em}
 .screen{padding:clamp(10px,1.6vw,18px);border-radius:16px;background:var(--tint)}
 .screen video,.screen img{display:block;width:100%;height:auto;aspect-ratio:var(--ratio,16/9);object-fit:cover;border-radius:8px;background:var(--ink);box-shadow:0 1px 2px oklch(20% .02 260 / .08),0 12px 32px -12px oklch(20% .04 260 / .28)}
 .screen img{object-fit:cover;background:var(--ink)}
-#slot{--tint:var(--tint-slot)} #stadium{--tint:var(--tint-stadium)} #route{--tint:var(--tint-route)} #trend{--tint:var(--tint-trend);--ratio:16/10}
+#slot{--tint:var(--tint-slot)} #stadium{--tint:var(--tint-stadium)} #route{--tint:var(--tint-route)} #trend{--tint:var(--tint-trend);--ratio:16/10} #vqa{--tint:oklch(95% .02 265);--ratio:16/10}
 /* 휴대폰 화면 모음 */
 .phones{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin-top:40px;padding:clamp(16px,3vw,40px);border-radius:20px;background:var(--tint)}
 .phones figure{display:grid;gap:12px;justify-items:center}
@@ -186,7 +186,7 @@ footer a:hover{color:var(--accent)}
 <section class="wrap hero">
   <div>
     <h1>직접 기획하고 만든 앱과 게임</h1>
-    <p>개발자 이태인입니다. 공모전과 해커톤, 개인 프로젝트로 만든 차량용 앱, AI 서비스, iOS 앱, 3D 게임을 시연 영상과 함께 정리했습니다.</p>
+    <p>개발자 이태인입니다. 공모전과 해커톤, 개인 프로젝트로 만든 차량용 앱, AI 서비스와 AI 대회, iOS 앱, 3D 게임을 시연 영상과 함께 정리했습니다.</p>
     <div class="acts">
       <a class="btn primary" href="#slot">프로젝트 보기</a>
       <a class="btn ghost" href="mailto:leetin234@gmail.com">메일 보내기</a>
@@ -197,6 +197,7 @@ footer a:hover{color:var(--accent)}
     <li><a href="#stadium"><img src="media/stadium.jpg" alt=""><span class="t">STADIUM LIVE<span>야구 중계에 맞춰 차 안 조명과 바람을 움직이는 앱</span></span><span class="d num">2026.11</span></a></li>
     <li><a href="#route"><img src="media/route.jpg" alt=""><span class="t">RouteMaker<span>공고 마감에서 거꾸로 시험 일정을 짜는 AI 서비스</span></span><span class="d num">2026.11</span></a></li>
     <li><a href="#trend"><img src="media/trend-ide.jpg" alt=""><span class="t">Trend AI<span>인기 AI 스킬을 찾고 작업 흐름을 저장해 반복하는 AI 작업실</span></span><span class="d num">2026.12</span></a></li>
+    <li><a href="#vqa"><img src="media/vqa-chart.jpg" alt=""><span class="t">SSAFY AI 챌린지<span>사진 속 한국어를 읽고 답하는 모델, 7일 만에 97.77%</span></span><span class="d num">2026.09</span></a></li>
     <li><a href="#muse"><img src="media/muse-shelf.jpg" alt="" style="object-position:top"><span class="t">muse<span>앨범을 서재에 꽂아 두고 꺼내 듣는 iOS 음악 앱</span></span><span class="d num">개발 중</span></a></li>
   </ol>
 </section>
@@ -334,6 +335,40 @@ footer a:hover{color:var(--accent)}
     </div>
   </div>
   <div class="stack"><span>Electron</span><span>node-pty</span><span>xterm.js</span></div>
+</section>
+
+<section class="wrap act" id="vqa">
+  <div class="act-head">
+    <h2>SSAFY AI 챌린지<small>사진과 한국어 질문을 보고 답을 고르는 모델, 7일 동안 93.66%에서 97.77%까지</small></h2>
+    <p><b>팀장, 4인 팀</b>Kaggle 형식 VQA 대회, 2026년 9월 21일부터 7일</p>
+  </div>
+  <div class="run">
+    <figure>
+      <div class="screen"><img src="media/vqa-chart.jpg" alt="공개 리더보드 점수 그래프. 9월 22일 첫 제출 93.66%에서 하루 만에 96%대로 오르고, 9월 27일 최종 97.77%까지 조금씩 오른다" loading="lazy" width="1600" height="1000"></div>
+      <figcaption class="cap"><span>대회 데이터 때문에 저장소는 비공개입니다</span></figcaption>
+    </figure>
+    <div>
+      <p class="scenes-title">점수를 올린 결정</p>
+      <ol class="scenes">
+        <li><div class="row"><span class="tm">1</span><span class="say"><b>새는 데 없는 검증셋부터</b><span>train과 test에 같은 사진 24쌍을 찾아 이미지 단위로 나눔</span></span></div></li>
+        <li><div class="row"><span class="tm">2</span><span class="say"><b>서로 다른 문제를 맞히는 모델끼리 평균</b><span>Gemma와 Qwen 계열 상위 4개를 같은 비중으로</span></span></div></li>
+        <li><div class="row"><span class="tm">3</span><span class="say"><b>선지 순서를 섞어 학습</b><span>모델이 'a 자리'가 아니라 내용을 보게 함</span></span></div></li>
+        <li><div class="row"><span class="tm">4</span><span class="say"><b>오답을 직접 읽고 규칙 두 개</b><span>남은 오답 26개 중 17개가 라벨 문제임을 확인</span></span></div></li>
+      </ol>
+    </div>
+  </div>
+  <div class="notes">
+    <div><h3>문제</h3><p>간판, 메뉴판, 표지판처럼 글자가 많은 사진을 보고 한국어 질문에 4지선다로 답하는 대회였습니다. 생성형 AI API는 쓸 수 없고, 하루 제출 횟수가 정해져 있어 제출 전에 검증으로 판단해야 했습니다.</p></div>
+    <div><h3>맡은 일</h3><p>팀장으로 실험 방향과 최종 제출을 정했습니다. Claude Code가 실험을 돌리고 ChatGPT가 기록을 읽고 반박하게 나눠, 실험 대장 2,700줄에 고친 문항과 틀어진 문항을 세어 미리 정한 기준을 넘을 때만 채택했습니다. 틀린 판단 여덟 번도 지우지 않고 규칙으로 남겼습니다.</p></div>
+    <div><h3>결과</h3>
+      <div class="stats">
+        <div class="stat"><strong>97.77%</strong><span>최종 공개 점수</span></div>
+        <div class="stat"><strong>+138문항</strong><span>첫 제출 대비</span></div>
+      </div>
+      <p>test 사람 라벨링과 의사 라벨 학습은 규칙대로 하지 않았습니다.</p>
+    </div>
+  </div>
+  <div class="stack"><span>PyTorch</span><span>Transformers</span><span>PEFT LoRA</span><span>Colab</span></div>
 </section>
 
 <section class="wrap act" id="muse">
